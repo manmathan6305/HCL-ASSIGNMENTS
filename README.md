@@ -6,6 +6,7 @@ Java 21 assignments demonstrating functional interfaces, Stream pipelines, `Opti
 
 ```text
 .
+├── .gitignore
 ├── README.md
 └── assignments
     ├── EXPLANATION.md
@@ -13,10 +14,17 @@ Java 21 assignments demonstrating functional interfaces, Stream pipelines, `Opti
     │   ├── Assignment1.java
     │   ├── Student.java
     │   └── sample-output.jpg
-    └── assignment2
-        ├── Assignment2.java
+    ├── assignment2
+    │   ├── Assignment2.java
+    │   ├── Student.java
+    │   └── sample-output.png
+    └── assignment3
+        ├── .gitignore
+        ├── CONFLICT_RESOLUTION.md
+        ├── README.md
         ├── Student.java
-        └── sample-output.png
+        ├── StudentRecordApp.java
+        └── WORKFLOW_OUTPUT.txt
 ```
 
 ## Assignments Overview
@@ -32,22 +40,31 @@ Java 21 assignments demonstrating functional interfaces, Stream pipelines, `Opti
 - Uses `Optional<Student>` to safely handle student ID lookups (found and not-found cases).
 - Generates a formatted report using Java Text Blocks (`""" ... """`) and maps marks to letter grades with a Java 21 guarded `switch` expression.
 
+### Assignment 3 — Git Fundamentals and Collaboration (`assignments/assignment3`)
+- Configured Java/Maven `.gitignore` (at repository root and `assignments/assignment3/.gitignore`).
+- Implemented the `StudentRecordApp` on `main`, created feature branch `feature/honors-filter` to add average marks and honors-roll filtering, and merged via `--no-ff`.
+- Created two divergent branches (`feature/grading-policy-a` and `feature/grading-policy-b`) to reproduce a deliberate merge conflict, resolved it, and documented the process in [CONFLICT_RESOLUTION.md](assignments/assignment3/CONFLICT_RESOLUTION.md) and [WORKFLOW_OUTPUT.txt](assignments/assignment3/WORKFLOW_OUTPUT.txt).
+
 ### Submission Explanation
-- See [assignments/EXPLANATION.md](assignments/EXPLANATION.md) for the one-page explanation of all functional interfaces and stream operations used.
+- See [assignments/EXPLANATION.md](assignments/EXPLANATION.md) for the one-page explanation of all functional interfaces and stream operations used (Assignments 1 & 2).
+- See [assignments/assignment3/README.md](assignments/assignment3/README.md) and [assignments/assignment3/CONFLICT_RESOLUTION.md](assignments/assignment3/CONFLICT_RESOLUTION.md) for Assignment 3 Git workflow details.
 
 ## How to Compile and Run
 
 Run from the repository root (`HCL - ASSIGNMENTS`):
 
 ```powershell
-# Compile both assignments
-javac -d out assignments/assignment1/*.java assignments/assignment2/*.java
+# Compile all assignments
+javac -d out assignments/assignment1/*.java assignments/assignment2/*.java assignments/assignment3/*.java
 
 # Run Assignment 1
 java -cp out assignment1.Assignment1
 
 # Run Assignment 2
 java -cp out assignment2.Assignment2
+
+# Run Assignment 3
+java -cp out assignment3.StudentRecordApp
 ```
 
 ## Sample Output
