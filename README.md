@@ -1,6 +1,6 @@
-# HCL Assignments — Modern Java (8–21)
+# HCL Assignments — Modern Java (8–21) & Git Collaboration
 
-Java 21 assignments demonstrating functional interfaces, Stream pipelines, `Optional`, Text Blocks, records, and guarded `switch` expressions.
+Java 21 assignments demonstrating functional interfaces, Stream pipelines, `Optional`, Text Blocks, records, guarded `switch` expressions, and Git branching, merging, conflict resolution, and remote collaboration.
 
 ## Project Structure
 
@@ -41,9 +41,10 @@ Java 21 assignments demonstrating functional interfaces, Stream pipelines, `Opti
 - Generates a formatted report using Java Text Blocks (`""" ... """`) and maps marks to letter grades with a Java 21 guarded `switch` expression.
 
 ### Assignment 3 — Git Fundamentals and Collaboration (`assignments/assignment3`)
-- Configured Java/Maven `.gitignore` (at repository root and `assignments/assignment3/.gitignore`).
-- Implemented the `StudentRecordApp` on `main`, created feature branch `feature/honors-filter` to add average marks and honors-roll filtering, and merged via `--no-ff`.
-- Created two divergent branches (`feature/grading-policy-a` and `feature/grading-policy-b`) to reproduce a deliberate merge conflict, resolved it, and documented the process in [CONFLICT_RESOLUTION.md](assignments/assignment3/CONFLICT_RESOLUTION.md) and [WORKFLOW_OUTPUT.txt](assignments/assignment3/WORKFLOW_OUTPUT.txt).
+- Configured a Java/Maven `.gitignore` (at repository root and `assignments/assignment3/.gitignore`) covering `target/`, `out/`, `*.class`, `*.jar`, IDE metadata, and OS files.
+- Built `StudentRecordApp` (`Student` record + `StudentRecordApp`) on `main`, created feature branch `feature/honors-filter` to add average marks and honors-roll filtering (`marks >= 85`), committed, and merged via `--no-ff`.
+- Created two divergent branches (`feature/grading-policy-a` and `feature/grading-policy-b`) modifying `PASS_MARK` and `POLICY_NOTE` to trigger a deliberate merge conflict, resolved it, and documented the process in [CONFLICT_RESOLUTION.md](assignments/assignment3/CONFLICT_RESOLUTION.md).
+- Connected to remote `origin` (`https://github.com/manmathan6305/HCL-ASSIGNMENTS.git`) and recorded the full branch/merge commit graph, build output, and push/pull workflow in [WORKFLOW_OUTPUT.txt](assignments/assignment3/WORKFLOW_OUTPUT.txt).
 
 ### Submission Explanation
 - See [assignments/EXPLANATION.md](assignments/EXPLANATION.md) for the one-page explanation of all functional interfaces and stream operations used (Assignments 1 & 2).
@@ -74,3 +75,18 @@ java -cp out assignment3.StudentRecordApp
 
 ### Assignment 2
 ![Assignment 2 Output](assignments/assignment2/sample-output.png)
+
+### Assignment 3
+
+```text
+=== Student Record Application ===
+Resolved Policy: Minimum passing score set to 55
+Total Students: 6
+Passed Students (>= 55): 5
+Average Marks: 70.17
+Honors Roll (>= 85):
+ - S101 (Aarav Sharma): 88
+ - S104 (Meera Iyer): 95
+```
+
+See [assignments/assignment3/WORKFLOW_OUTPUT.txt](assignments/assignment3/WORKFLOW_OUTPUT.txt) for the full Git branch, merge, conflict resolution, and remote push/pull workflow output.
