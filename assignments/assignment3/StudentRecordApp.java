@@ -8,9 +8,9 @@ import java.util.List;
  */
 public class StudentRecordApp {
 
-    private static final int PASS_MARK = 50;
+    private static final int PASS_MARK = 60;
     private static final int HONORS_MARK = 85;
-    private static final String POLICY_NOTE = "Standard Policy: Minimum passing score is 50";
+    private static final String POLICY_NOTE = "Policy B: Minimum passing score raised to 60";
 
     public static void main(String[] args) {
         List<Student> students = List.of(
