@@ -9,6 +9,7 @@ import java.util.List;
 public class StudentRecordApp {
 
     private static final int PASS_MARK = 50;
+    private static final int HONORS_MARK = 85;
     private static final String POLICY_NOTE = "Standard Policy: Minimum passing score is 50";
 
     public static void main(String[] args) {
@@ -29,5 +30,23 @@ public class StudentRecordApp {
                 .filter(s -> s.marks() >= PASS_MARK)
                 .count();
         System.out.println("Passed Students (>= " + PASS_MARK + "): " + passedCount);
+        System.out.printf("Average Marks: %.2f%n", calculateAverage(students));
+
+        System.out.println("Honors Roll (>= " + HONORS_MARK + "):");
+        findHonorsStudents(students)
+                .forEach(s -> System.out.printf(" - %s (%s): %d%n", s.id(), s.name(), s.marks()));
+    }
+
+    public static double calculateAverage(List<Student> students) {
+        return students.stream()
+                .mapToInt(Student::marks)
+                .average()
+                .orElse(0.0);
+    }
+
+    public static List<Student> findHonorsStudents(List<Student> students) {
+        return students.stream()
+                .filter(s -> s.marks() >= HONORS_MARK)
+                .toList();
     }
 }
