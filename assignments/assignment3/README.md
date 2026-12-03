@@ -16,16 +16,7 @@ java -cp out assignment3.StudentRecordApp
 ```
 
 ## Sample Output
-```text
-=== Student Record Application ===
-Resolved Policy: Minimum passing score set to 55
-Total Students: 6
-Passed Students (>= 55): 5
-Average Marks: 70.17
-Honors Roll (>= 85):
- - S101 (Aarav Sharma): 88
- - S104 (Meera Iyer): 95
-```
+![Assignment 3 Output](Sample_Output.png)
 
 ## Remote Push & Pull Demonstration Commands
 ```powershell

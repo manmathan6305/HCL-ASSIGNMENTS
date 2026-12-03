@@ -22,6 +22,7 @@ Java 21 assignments demonstrating functional interfaces, Stream pipelines, `Opti
         ├── .gitignore
         ├── CONFLICT_RESOLUTION.md
         ├── README.md
+        ├── Sample_Output.png
         ├── Student.java
         ├── StudentRecordApp.java
         └── WORKFLOW_OUTPUT.txt
@@ -77,16 +78,6 @@ java -cp out assignment3.StudentRecordApp
 ![Assignment 2 Output](assignments/assignment2/sample-output.png)
 
 ### Assignment 3
-
-```text
-=== Student Record Application ===
-Resolved Policy: Minimum passing score set to 55
-Total Students: 6
-Passed Students (>= 55): 5
-Average Marks: 70.17
-Honors Roll (>= 85):
- - S101 (Aarav Sharma): 88
- - S104 (Meera Iyer): 95
-```
+![Assignment 3 Output](assignments/assignment3/Sample_Output.png)
 
 See [assignments/assignment3/WORKFLOW_OUTPUT.txt](assignments/assignment3/WORKFLOW_OUTPUT.txt) for the full Git branch, merge, conflict resolution, and remote push/pull workflow output.
