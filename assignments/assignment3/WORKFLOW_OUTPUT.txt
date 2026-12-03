@@ -30,8 +30,9 @@ Automatic merge failed; fix conflicts and then commit the result.
 > git commit -m "Merge feature/grading-policy-b into main (resolved conflict)"
 [main 4c0a0fd] Merge feature/grading-policy-b into main (resolved conflict)
 
-5. Final Commit Graph (git log --graph --oneline --decorate --all):
-*   4c0a0fd (HEAD -> main) Merge feature/grading-policy-b into main (resolved conflict)
+5. Commit Graph After Conflict Resolution & Documentation (git log --graph --all --decorate --oneline):
+* add8ea0 (HEAD -> main) Document Assignment 3 conflict resolution and update README
+*   4c0a0fd Merge feature/grading-policy-b into main (resolved conflict)
 |\  
 | * 0b361a0 (feature/grading-policy-b) Update passing mark to 60 in Policy B
 * |   f8f4d90 Merge feature/grading-policy-a into main
@@ -45,7 +46,7 @@ Automatic merge failed; fix conflicts and then commit the result.
 | * 2a3d055 (feature/honors-filter) Add honors-roll filter and average marks feature
 |/  
 * ef4d2d1 Add Assignment 3 base student record app and Java/Maven .gitignore
-* 79ed3b9 (origin/main) add readme file
+* 79ed3b9 (origin/main, origin/HEAD) add readme file
 * fc423ff Add Assignment 1 and Assignment 2
 
 6. Verified Java Build & Execution After Conflict Resolution:
@@ -59,3 +60,17 @@ Average Marks: 70.17
 Honors Roll (>= 85):
  - S101 (Aarav Sharma): 88
  - S104 (Meera Iyer): 95
+
+7. Remote Connection & Push/Pull Verification:
+> git remote -v
+origin	https://github.com/manmathan6305/HCL-ASSIGNMENTS.git (fetch)
+origin	https://github.com/manmathan6305/HCL-ASSIGNMENTS.git (push)
+
+> git ls-remote origin
+79ed3b9a8eccb6282fb6aa4989e68a02171082c5	HEAD
+79ed3b9a8eccb6282fb6aa4989e68a02171082c5	refs/heads/main
+
+# Interactive push & pull commands (run in terminal with GitHub credentials):
+> git push -u origin main
+> git push origin feature/honors-filter feature/grading-policy-a feature/grading-policy-b
+> git pull origin main
