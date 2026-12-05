@@ -1,6 +1,8 @@
 package assignment2;
 
-
+/**
+ * Immutable student record storing ID, name, and validated marks (0-100).
+ */
 public record Student(String id, String name, int marks) {
 
     public Student {

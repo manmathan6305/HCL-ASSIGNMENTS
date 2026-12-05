@@ -1,14 +1,21 @@
 package assignment2;
 
-import java.util.IntSummaryStatistics;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+/**
+ * Assignment 2 - Modern Java (8-21):
+ * Demonstrates Stream pipelines, Optional lookups, Text Block reporting,
+ * and Java 21 guarded switch expressions for student grade analysis.
+ */
 public class Assignment2 {
 
     private static final int PASS_MARK = 50;
 
+    /**
+     * Aggregated statistics produced by a single-pass Stream pipeline.
+     */
     public record ClassStatistics(long totalStudents, long passedCount, int highestMark, double averageMark) {
     }
 
@@ -62,6 +69,9 @@ public class Assignment2 {
                 .findFirst();
     }
 
+    /**
+     * Maps marks (0-100) to letter grades using a Java 21 guarded switch expression.
+     */
     public static String mapMarksToGrade(int marks) {
         return switch (Integer.valueOf(marks)) {
             case Integer m when m >= 90 -> "A+";
