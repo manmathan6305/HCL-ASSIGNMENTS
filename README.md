@@ -1,6 +1,6 @@
-# HCL Assignments — Modern Java (8–21) & Git Collaboration
+# HCL Assignments — Modern Java (8–21), Git & Maven
 
-Java 21 assignments demonstrating functional interfaces, Stream pipelines, `Optional`, Text Blocks, records, guarded `switch` expressions, and Git branching, merging, conflict resolution, and remote collaboration.
+Java 21 assignments demonstrating functional interfaces, Stream pipelines, `Optional`, Text Blocks, records, guarded `switch` expressions, Git collaboration workflows, and Maven builds, JUnit 5 testing, and debugging.
 
 ## Project Structure
 
@@ -18,13 +18,27 @@ Java 21 assignments demonstrating functional interfaces, Stream pipelines, `Opti
     │   ├── Assignment2.java
     │   ├── Student.java
     │   └── sample-output.png
-    └── assignment3
-        ├── CONFLICT_RESOLUTION.md
+    ├── assignment3
+    │   ├── CONFLICT_RESOLUTION.md
+    │   ├── README.md
+    │   ├── Sample_Output.png
+    │   ├── Student.java
+    │   ├── StudentRecordApp.java
+    │   └── WORKFLOW_OUTPUT.txt
+    └── assignment4
+        ├── DEBUGGING_REPORT.md
+        ├── pom.xml
         ├── README.md
-        ├── Sample_Output.png
-        ├── Student.java
-        ├── StudentRecordApp.java
-        └── WORKFLOW_OUTPUT.txt
+        ├── sample-output.jpg
+        ├── TEST_AND_DEBUG_OUTPUT.txt
+        └── src
+            ├── main/java/com/hcl/assignment4
+            │   ├── App.java
+            │   ├── GradeCalculator.java
+            │   ├── StackTraceDemo.java
+            │   └── Student.java
+            └── test/java/com/hcl/assignment4
+                └── GradeCalculatorTest.java
 ```
 
 ## Assignments Overview
@@ -46,9 +60,15 @@ Java 21 assignments demonstrating functional interfaces, Stream pipelines, `Opti
 - Created two divergent branches (`feature/grading-policy-a` and `feature/grading-policy-b`) modifying `PASS_MARK` and `POLICY_NOTE` to trigger a deliberate merge conflict, resolved it, and documented the process in [CONFLICT_RESOLUTION.md](assignments/assignment3/CONFLICT_RESOLUTION.md).
 - Connected to remote `origin` (`https://github.com/manmathan6305/HCL-ASSIGNMENTS.git`) and recorded the full branch/merge commit graph, build output, and push/pull workflow in [WORKFLOW_OUTPUT.txt](assignments/assignment3/WORKFLOW_OUTPUT.txt).
 
+### Assignment 4 — Maven, IDE, and Debugging (`assignments/assignment4`)
+- Built a standard Maven Java 21 project (`com.hcl.assignments:student-grade-analyzer`) with `org.apache.commons:commons-lang3` (`3.18.0`) and `org.junit.jupiter:junit-jupiter` (`5.10.2`).
+- Executed `mvn compile`, `mvn test` (5 JUnit 5 tests passing), and `mvn package` (`target/student-grade-analyzer-1.0.0.jar`).
+- Debugged an integer-division defect in `GradeCalculator.calculatePassPercentage` via `jdb` breakpoints and variable inspection, and analyzed a multi-frame `NumberFormatException` stack trace in [DEBUGGING_REPORT.md](assignments/assignment4/DEBUGGING_REPORT.md) and [TEST_AND_DEBUG_OUTPUT.txt](assignments/assignment4/TEST_AND_DEBUG_OUTPUT.txt).
+
 ### Submission Explanation
 - See [assignments/EXPLANATION.md](assignments/EXPLANATION.md) for the one-page explanation of all functional interfaces and stream operations used (Assignments 1 & 2).
 - See [assignments/assignment3/README.md](assignments/assignment3/README.md) and [assignments/assignment3/CONFLICT_RESOLUTION.md](assignments/assignment3/CONFLICT_RESOLUTION.md) for Assignment 3 Git workflow details.
+- See [assignments/assignment4/README.md](assignments/assignment4/README.md) and [assignments/assignment4/DEBUGGING_REPORT.md](assignments/assignment4/DEBUGGING_REPORT.md) for Assignment 4 Maven and debugging details.
 
 ## How to Compile and Run
 
@@ -66,6 +86,10 @@ java -cp out assignment2.Assignment2
 
 # Run Assignment 3
 java -cp out assignment3.StudentRecordApp
+
+# Compile, test, package, and run Assignment 4 (Maven)
+mvn -f assignments/assignment4/pom.xml clean package
+java -cp "assignments\assignment4\target\student-grade-analyzer-1.0.0.jar;$env:USERPROFILE\.m2\repository\org\apache\commons\commons-lang3\3.18.0\commons-lang3-3.18.0.jar" com.hcl.assignment4.App
 ```
 
 ## Sample Output
@@ -80,3 +104,8 @@ java -cp out assignment3.StudentRecordApp
 ![Assignment 3 Output](assignments/assignment3/Sample_Output.png)
 
 See [assignments/assignment3/WORKFLOW_OUTPUT.txt](assignments/assignment3/WORKFLOW_OUTPUT.txt) for the full Git branch, merge, conflict resolution, and remote push/pull workflow output.
+
+### Assignment 4
+![Assignment 4 Output](assignments/assignment4/sample-output.jpg)
+
+See [assignments/assignment4/DEBUGGING_REPORT.md](assignments/assignment4/DEBUGGING_REPORT.md) and [assignments/assignment4/TEST_AND_DEBUG_OUTPUT.txt](assignments/assignment4/TEST_AND_DEBUG_OUTPUT.txt) for the full Maven output, `jdb` breakpoint inspection, and stack trace diagnosis.

@@ -1,0 +1,76 @@
+=== Assignment 4 — Maven Build, Test & Debugging Evidence ===
+
+1. Initial Failing Test Run (Reproducing Logical Defect):
+> mvn -f assignments/assignment4/pom.xml test
+[INFO] Running com.hcl.assignment4.GradeCalculatorTest
+[ERROR] Tests run: 5, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.370 s <<< FAILURE! -- in com.hcl.assignment4.GradeCalculatorTest
+[ERROR] com.hcl.assignment4.GradeCalculatorTest.calculatesPassPercentageAccurately -- Time elapsed: 0.042 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <75.0> but was: <0.0>
+	at com.hcl.assignment4.GradeCalculatorTest.calculatesPassPercentageAccurately(GradeCalculatorTest.java:47)
+[INFO] BUILD FAILURE
+
+2. JDB Breakpoint & Variable Inspection Session (Before Fix):
+> jdb -classpath "assignments\assignment4\target\classes;%USERPROFILE%\.m2\repository\org\apache\commons\commons-lang3\3.18.0\commons-lang3-3.18.0.jar" -sourcepath "assignments\assignment4\src\main\java" com.hcl.assignment4.App
+> stop at com.hcl.assignment4.GradeCalculator:56
+> run
+Breakpoint hit: "thread=main", com.hcl.assignment4.GradeCalculator.calculatePassPercentage(), line=56 bci=35
+56            double percentage = ratio * 100.0;
+
+main[1] where
+  [1] com.hcl.assignment4.GradeCalculator.calculatePassPercentage (GradeCalculator.java:56)
+  [2] com.hcl.assignment4.App.main (App.java:27)
+main[1] locals
+Method arguments:
+students = instance of java.util.ImmutableCollections$ListN(id=844)
+Local variables:
+totalStudents = 8
+passedCount = 6
+ratio = 0.0
+main[1] next
+Step completed: "thread=main", com.hcl.assignment4.GradeCalculator.calculatePassPercentage(), line=57 bci=43
+57            return percentage;
+
+main[1] locals
+Method arguments:
+students = instance of java.util.ImmutableCollections$ListN(id=844)
+Local variables:
+totalStudents = 8
+passedCount = 6
+ratio = 0.0
+percentage = 0.0
+
+3. Clean Maven Compile, Test & Package Run (After Fixing GradeCalculator.java):
+> mvn -f assignments/assignment4/pom.xml clean package
+[INFO] --- clean:3.2.0:clean (default-clean) @ student-grade-analyzer ---
+[INFO] Deleting C:\Program Files\Java\jdk-21\bin\hcl\HCL - ASSIGNMENTS\assignments\assignment4\target
+[INFO] --- compiler:3.13.0:compile (default-compile) @ student-grade-analyzer ---
+[INFO] Compiling 4 source files with javac [debug parameters release 21] to target\classes
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ student-grade-analyzer ---
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target\test-classes
+[INFO] --- surefire:3.2.5:test (default-test) @ student-grade-analyzer ---
+[INFO] Running com.hcl.assignment4.GradeCalculatorTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.193 s -- in com.hcl.assignment4.GradeCalculatorTest
+[INFO] Results:
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- jar:3.4.2:jar (default-jar) @ student-grade-analyzer ---
+[INFO] Building jar: C:\Program Files\Java\jdk-21\bin\hcl\HCL - ASSIGNMENTS\assignments\assignment4\target\student-grade-analyzer-1.0.0.jar
+[INFO] BUILD SUCCESS
+
+4. Packaged JAR Execution Output:
+> java -cp "assignments\assignment4\target\student-grade-analyzer-1.0.0.jar;%USERPROFILE%\.m2\repository\org\apache\commons\commons-lang3\3.18.0\commons-lang3-3.18.0.jar" com.hcl.assignment4.App
+=== Assignment 4: Student Grade Analyzer (Maven) ===
+Total Students  : 8
+Passed (>= 50)  : 6
+Pass Percentage : 75.00%
+Highest Mark    : 95
+Average Mark    : 67.88
+
+--- Captured Stack Trace Sample ---
+java.lang.NumberFormatException: For input string: "EIGHTY"
+	at java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67)
+	at java.base/java.lang.Integer.parseInt(Integer.java:662)
+	at java.base/java.lang.Integer.parseInt(Integer.java:778)
+	at com.hcl.assignment4.StackTraceDemo.parseCsvRecord(StackTraceDemo.java:23)
+	at com.hcl.assignment4.StackTraceDemo.loadFromCsvLines(StackTraceDemo.java:30)
+	at com.hcl.assignment4.StackTraceDemo.captureSampleStackTrace(StackTraceDemo.java:41)
+	at com.hcl.assignment4.App.main(App.java:32)
