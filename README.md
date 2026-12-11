@@ -1,6 +1,6 @@
-# HCL Assignments — Modern Java (8–21), Git & Maven
+# HCL Assignments — Modern Java (8–21), Git, Maven & SQL
 
-Java 21 assignments demonstrating functional interfaces, Stream pipelines, `Optional`, Text Blocks, records, guarded `switch` expressions, Git collaboration workflows, and Maven builds, JUnit 5 testing, and debugging.
+Java 21, Git, Maven, and SQL assignments demonstrating functional interfaces, Stream pipelines, `Optional`, Text Blocks, records, guarded `switch` expressions, Git collaboration workflows, Maven builds/debugging, and relational SQL schema design and transactions.
 
 ## Project Structure
 
@@ -25,20 +25,25 @@ Java 21 assignments demonstrating functional interfaces, Stream pipelines, `Opti
     │   ├── Student.java
     │   ├── StudentRecordApp.java
     │   └── WORKFLOW_OUTPUT.txt
-    └── assignment4
-        ├── DEBUGGING_REPORT.md
-        ├── pom.xml
+    ├── assignment4
+    │   ├── DEBUGGING_REPORT.md
+    │   ├── pom.xml
+    │   ├── README.md
+    │   ├── sample-output.jpg
+    │   ├── TEST_AND_DEBUG_OUTPUT.txt
+    │   └── src
+    │       ├── main/java/com/hcl/assignment4
+    │       │   ├── App.java
+    │       │   ├── GradeCalculator.java
+    │       │   ├── StackTraceDemo.java
+    │       │   └── Student.java
+    │       └── test/java/com/hcl/assignment4
+    │           └── GradeCalculatorTest.java
+    └── assignment5
+        ├── QUERY_OUTPUTS.txt
         ├── README.md
-        ├── sample-output.jpg
-        ├── TEST_AND_DEBUG_OUTPUT.txt
-        └── src
-            ├── main/java/com/hcl/assignment4
-            │   ├── App.java
-            │   ├── GradeCalculator.java
-            │   ├── StackTraceDemo.java
-            │   └── Student.java
-            └── test/java/com/hcl/assignment4
-                └── GradeCalculatorTest.java
+        ├── SCHEMA_AND_EXPLANATION.md
+        └── student_database.sql
 ```
 
 ## Assignments Overview
@@ -65,10 +70,16 @@ Java 21 assignments demonstrating functional interfaces, Stream pipelines, `Opti
 - Executed `mvn compile`, `mvn test` (5 JUnit 5 tests passing), and `mvn package` (`target/student-grade-analyzer-1.0.0.jar`).
 - Debugged an integer-division defect in `GradeCalculator.calculatePassPercentage` via `jdb` breakpoints and variable inspection, and analyzed a multi-frame `NumberFormatException` stack trace in [DEBUGGING_REPORT.md](assignments/assignment4/DEBUGGING_REPORT.md) and [TEST_AND_DEBUG_OUTPUT.txt](assignments/assignment4/TEST_AND_DEBUG_OUTPUT.txt).
 
+### Assignment 5 — SQL and Database (`assignments/assignment5`)
+- Designed normalized `Student`, `Course`, and `Enrollment` tables (`1NF`–`3NF`) with primary keys, foreign keys, `UNIQUE`, and `CHECK` constraints in [student_database.sql](assignments/assignment5/student_database.sql).
+- Seeded 12 students, 6 courses, and 16 enrollments, then wrote and verified `WHERE`/`IN`/`BETWEEN`/`LIKE`, `INNER JOIN`/`LEFT JOIN`, and `GROUP BY`/`HAVING`/`COUNT`/`AVG` queries.
+- Demonstrated atomic `COMMIT` and `ROLLBACK` transactions and documented ER diagrams, normalization, and ACID behavior in [SCHEMA_AND_EXPLANATION.md](assignments/assignment5/SCHEMA_AND_EXPLANATION.md) and [QUERY_OUTPUTS.txt](assignments/assignment5/QUERY_OUTPUTS.txt).
+
 ### Submission Explanation
 - See [assignments/EXPLANATION.md](assignments/EXPLANATION.md) for the one-page explanation of all functional interfaces and stream operations used (Assignments 1 & 2).
 - See [assignments/assignment3/README.md](assignments/assignment3/README.md) and [assignments/assignment3/CONFLICT_RESOLUTION.md](assignments/assignment3/CONFLICT_RESOLUTION.md) for Assignment 3 Git workflow details.
 - See [assignments/assignment4/README.md](assignments/assignment4/README.md) and [assignments/assignment4/DEBUGGING_REPORT.md](assignments/assignment4/DEBUGGING_REPORT.md) for Assignment 4 Maven and debugging details.
+- See [assignments/assignment5/README.md](assignments/assignment5/README.md) and [assignments/assignment5/SCHEMA_AND_EXPLANATION.md](assignments/assignment5/SCHEMA_AND_EXPLANATION.md) for Assignment 5 ER diagrams, normalization, and transaction details.
 
 ## How to Compile and Run
 
@@ -90,6 +101,9 @@ java -cp out assignment3.StudentRecordApp
 # Compile, test, package, and run Assignment 4 (Maven)
 mvn -f assignments/assignment4/pom.xml clean package
 java -cp "assignments\assignment4\target\student-grade-analyzer-1.0.0.jar;$env:USERPROFILE\.m2\repository\org\apache\commons\commons-lang3\3.18.0\commons-lang3-3.18.0.jar" com.hcl.assignment4.App
+
+# Run Assignment 5 SQL script in MySQL 8.0
+mysql -u root -p < assignments/assignment5/student_database.sql
 ```
 
 ## Sample Output
@@ -109,3 +123,18 @@ See [assignments/assignment3/WORKFLOW_OUTPUT.txt](assignments/assignment3/WORKFL
 ![Assignment 4 Output](assignments/assignment4/sample-output.jpg)
 
 See [assignments/assignment4/DEBUGGING_REPORT.md](assignments/assignment4/DEBUGGING_REPORT.md) and [assignments/assignment4/TEST_AND_DEBUG_OUTPUT.txt](assignments/assignment4/TEST_AND_DEBUG_OUTPUT.txt) for the full Maven output, `jdb` breakpoint inspection, and stack trace diagnosis.
+
+### Assignment 5
+
+```text
+--- Query 5b (GROUP BY + HAVING: Courses with >= 2 Students and AVG >= 75.00) (3 row(s)) ---
++-------------+--------------------------+-------------------+---------------+
+| course_code | course_name              | enrolled_students | average_marks |
++-------------+--------------------------+-------------------+---------------+
+| AI501       | Applied Machine Learning | 2                 | 91.50         |
+| DB301       | Database Systems         | 4                 | 86.25         |
+| SE401       | Software Engineering     | 3                 | 75.33         |
++-------------+--------------------------+-------------------+---------------+
+```
+
+See [assignments/assignment5/QUERY_OUTPUTS.txt](assignments/assignment5/QUERY_OUTPUTS.txt) and [assignments/assignment5/SCHEMA_AND_EXPLANATION.md](assignments/assignment5/SCHEMA_AND_EXPLANATION.md) for all query outputs, ER diagrams, normalization, and transaction details.

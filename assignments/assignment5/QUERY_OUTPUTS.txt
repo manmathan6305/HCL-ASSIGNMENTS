@@ -1,0 +1,132 @@
+=== Assignment 5 — SQL Execution & Query Outputs (SQLite 3.45.3, Foreign Keys ON) ===
+
+--- Query 3a (WHERE: CSE students with GPA >= 8.00) (2 row(s)) ---
++------------+-----------+--------------+------------+------+
+| student_id | roll_code | full_name    | department | gpa  |
++------------+-----------+--------------+------------+------+
+| 8          | S108      | Ananya Das   | CSE        | 9.10 |
+| 1          | S101      | Aarav Sharma | CSE        | 8.80 |
++------------+-----------+--------------+------------+------+
+
+--- Query 3b (IN: Courses in CSE or IT departments) (4 row(s)) ---
++-----------+-------------+--------------------------+------------+---------+
+| course_id | course_code | course_name              | department | credits |
++-----------+-------------+--------------------------+------------+---------+
+| 101       | CS101       | Java Programming         | CSE        | 4       |
+| 102       | DB301       | Database Systems         | CSE        | 4       |
+| 103       | SE401       | Software Engineering     | IT         | 3       |
+| 104       | AI501       | Applied Machine Learning | CSE        | 4       |
++-----------+-------------+--------------------------+------------+---------+
+
+--- Query 3c (BETWEEN: Enrollments with marks BETWEEN 75 AND 95) (10 row(s)) ---
++---------------+------------+-----------+-------+
+| enrollment_id | student_id | course_id | marks |
++---------------+------------+-----------+-------+
+| 1007          | 4          | 104       | 94    |
+| 1006          | 4          | 103       | 93    |
+| 1002          | 1          | 102       | 91    |
+| 1010          | 8          | 101       | 90    |
+| 1011          | 8          | 104       | 89    |
+| 1001          | 1          | 101       | 88    |
+| 1013          | 10         | 102       | 82    |
+| 1014          | 10         | 103       | 79    |
+| 1016          | 5          | 101       | 78    |
+| 1015          | 11         | 102       | 76    |
++---------------+------------+-----------+-------+
+
+--- Query 3d (LIKE: Students whose full_name LIKE 'A%') (3 row(s)) ---
++------------+-----------+--------------+--------------------------+------------+
+| student_id | roll_code | full_name    | email                    | department |
++------------+-----------+--------------+--------------------------+------------+
+| 1          | S101      | Aarav Sharma | aarav.sharma@hcluniv.edu | CSE        |
+| 8          | S108      | Ananya Das   | ananya.das@hcluniv.edu   | CSE        |
+| 9          | S109      | Arjun Mehta  | arjun.mehta@hcluniv.edu  | ECE        |
++------------+-----------+--------------+--------------------------+------------+
+
+--- Query 4a (INNER JOIN: Student-Course Enrollment Details) (16 row(s)) ---
++-----------+----------------+-------------+--------------------------+-----------+-------+
+| roll_code | full_name      | course_code | course_name              | semester  | marks |
++-----------+----------------+-------------+--------------------------+-----------+-------+
+| S101      | Aarav Sharma   | CS101       | Java Programming         | 2026-Sem1 | 88    |
+| S101      | Aarav Sharma   | DB301       | Database Systems         | 2026-Sem1 | 91    |
+| S102      | Diya Nair      | EC205       | Digital Electronics      | 2026-Sem1 | 62    |
+| S103      | Rohan Verma    | CS101       | Java Programming         | 2026-Sem1 | 74    |
+| S104      | Meera Iyer     | AI501       | Applied Machine Learning | 2026-Sem1 | 94    |
+| S104      | Meera Iyer     | DB301       | Database Systems         | 2026-Sem1 | 96    |
+| S104      | Meera Iyer     | SE401       | Software Engineering     | 2026-Sem1 | 93    |
+| S105      | Kabir Patel    | CS101       | Java Programming         | 2026-Sem1 | 78    |
+| S106      | Sneha Reddy    | SE401       | Software Engineering     | 2026-Sem1 | 54    |
+| S107      | Vikram Singh   | CS101       | Java Programming         | 2026-Sem1 | 71    |
+| S108      | Ananya Das     | AI501       | Applied Machine Learning | 2026-Sem1 | 89    |
+| S108      | Ananya Das     | CS101       | Java Programming         | 2026-Sem1 | 90    |
+| S109      | Arjun Mehta    | CS101       | Java Programming         | 2026-Sem1 | 48    |
+| S110      | Priya Kulkarni | DB301       | Database Systems         | 2026-Sem1 | 82    |
+| S110      | Priya Kulkarni | SE401       | Software Engineering     | 2026-Sem1 | 79    |
+| S111      | Devansh Joshi  | DB301       | Database Systems         | 2026-Sem1 | 76    |
++-----------+----------------+-------------+--------------------------+-----------+-------+
+
+--- Query 4b (LEFT JOIN: All Students Including Unenrolled) (17 row(s)) ---
++-----------+----------------+--------------+-------------+--------------------------+-------+
+| roll_code | full_name      | student_dept | course_code | course_name              | marks |
++-----------+----------------+--------------+-------------+--------------------------+-------+
+| S101      | Aarav Sharma   | CSE          | CS101       | Java Programming         | 88    |
+| S101      | Aarav Sharma   | CSE          | DB301       | Database Systems         | 91    |
+| S102      | Diya Nair      | ECE          | EC205       | Digital Electronics      | 62    |
+| S103      | Rohan Verma    | CSE          | CS101       | Java Programming         | 74    |
+| S104      | Meera Iyer     | IT           | AI501       | Applied Machine Learning | 94    |
+| S104      | Meera Iyer     | IT           | DB301       | Database Systems         | 96    |
+| S104      | Meera Iyer     | IT           | SE401       | Software Engineering     | 93    |
+| S105      | Kabir Patel    | MECH         | CS101       | Java Programming         | 78    |
+| S106      | Sneha Reddy    | IT           | SE401       | Software Engineering     | 54    |
+| S107      | Vikram Singh   | CSE          | CS101       | Java Programming         | 71    |
+| S108      | Ananya Das     | CSE          | AI501       | Applied Machine Learning | 89    |
+| S108      | Ananya Das     | CSE          | CS101       | Java Programming         | 90    |
+| S109      | Arjun Mehta    | ECE          | CS101       | Java Programming         | 48    |
+| S110      | Priya Kulkarni | IT           | DB301       | Database Systems         | 82    |
+| S110      | Priya Kulkarni | IT           | SE401       | Software Engineering     | 79    |
+| S111      | Devansh Joshi  | CSE          | DB301       | Database Systems         | 76    |
+| S112      | Kiran Rao      | MECH         | NULL        | NULL                     | NULL  |
++-----------+----------------+--------------+-------------+--------------------------+-------+
+
+--- Query 5a (GROUP BY + COUNT + AVG: All Courses Summary) (6 row(s)) ---
++-------------+--------------------------+-------------------+---------------+
+| course_code | course_name              | enrolled_students | average_marks |
++-------------+--------------------------+-------------------+---------------+
+| CS101       | Java Programming         | 6                 | 74.83         |
+| DB301       | Database Systems         | 4                 | 86.25         |
+| SE401       | Software Engineering     | 3                 | 75.33         |
+| AI501       | Applied Machine Learning | 2                 | 91.50         |
+| EC205       | Digital Electronics      | 1                 | 62.00         |
+| ME102       | Engineering Mechanics    | 0                 | NULL          |
++-------------+--------------------------+-------------------+---------------+
+
+--- Query 5b (GROUP BY + HAVING: Courses with >= 2 Students and AVG >= 75.00) (3 row(s)) ---
++-------------+--------------------------+-------------------+---------------+
+| course_code | course_name              | enrolled_students | average_marks |
++-------------+--------------------------+-------------------+---------------+
+| AI501       | Applied Machine Learning | 2                 | 91.50         |
+| DB301       | Database Systems         | 4                 | 86.25         |
+| SE401       | Software Engineering     | 3                 | 75.33         |
++-------------+--------------------------+-------------------+---------------+
+
+--- Transaction 6a (After COMMIT: Student 12 Enrollment & Updated GPA) (1 row(s)) ---
++-----------+-----------+------+-------------+-------+
+| roll_code | full_name | gpa  | course_code | marks |
++-----------+-----------+------+-------------+-------+
+| S112      | Kiran Rao | 8.35 | DB301       | 84    |
++-----------+-----------+------+-------------+-------+
+
+--- Transaction 6b-1 (Inside Transaction BEFORE ROLLBACK: Uncommitted Student 99 & Student 1 GPA=0.00) (2 row(s)) ---
++------------+-----------+-------------------+-----+
+| student_id | roll_code | full_name         | gpa |
++------------+-----------+-------------------+-----+
+| 1          | S101      | Aarav Sharma      | 0   |
+| 99         | S999      | Temp Test Student | 5   |
++------------+-----------+-------------------+-----+
+
+--- Transaction 6b-2 (After ROLLBACK: Student 99 Reverted & Student 1 GPA Restored) (1 row(s)) ---
++------------+-----------+--------------+------+
+| student_id | roll_code | full_name    | gpa  |
++------------+-----------+--------------+------+
+| 1          | S101      | Aarav Sharma | 8.80 |
++------------+-----------+--------------+------+
