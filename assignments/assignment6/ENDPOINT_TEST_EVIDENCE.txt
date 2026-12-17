@@ -1,0 +1,253 @@
+=== Assignment 6 — Spring Boot REST Endpoint & OpenAPI Test Evidence ===
+Base URL: http://localhost:8080 (verified live against packaged JAR on port 18080)
+
+--- 1. GET All Seeded Students ---
+Request : GET /api/v1/students
+Status  : 200
+Response:
+[
+  {
+    "id": 1,
+    "rollCode": "S101",
+    "fullName": "Aarav Sharma",
+    "email": "aarav.sharma@hcluniv.edu",
+    "department": "CSE",
+    "marks": 88,
+    "gpa": 8.8,
+    "grade": "A"
+  },
+  {
+    "id": 2,
+    "rollCode": "S102",
+    "fullName": "Diya Nair",
+    "email": "diya.nair@hcluniv.edu",
+    "department": "ECE",
+    "marks": 64,
+    "gpa": 6.4,
+    "grade": "C"
+  },
+  {
+    "id": 3,
+    "rollCode": "S103",
+    "fullName": "Rohan Verma",
+    "email": "rohan.verma@hcluniv.edu",
+    "department": "CSE",
+    "marks": 76,
+    "gpa": 7.6,
+    "grade": "B"
+  },
+  {
+    "id": 4,
+    "rollCode": "S104",
+    "fullName": "Meera Iyer",
+    "email": "meera.iyer@hcluniv.edu",
+    "department": "IT",
+    "marks": 95,
+    "gpa": 9.5,
+    "grade": "A+"
+  },
+  {
+    "id": 5,
+    "rollCode": "S105",
+    "fullName": "Ananya Das",
+    "email": "ananya.das@hcluniv.edu",
+    "department": "CSE",
+    "marks": 91,
+    "gpa": 9.1,
+    "grade": "A+"
+  }
+]
+
+--- 2. GET Students Filtered by Department (CSE) ---
+Request : GET /api/v1/students?department=CSE
+Status  : 200
+Response:
+[
+  {
+    "id": 1,
+    "rollCode": "S101",
+    "fullName": "Aarav Sharma",
+    "email": "aarav.sharma@hcluniv.edu",
+    "department": "CSE",
+    "marks": 88,
+    "gpa": 8.8,
+    "grade": "A"
+  },
+  {
+    "id": 3,
+    "rollCode": "S103",
+    "fullName": "Rohan Verma",
+    "email": "rohan.verma@hcluniv.edu",
+    "department": "CSE",
+    "marks": 76,
+    "gpa": 7.6,
+    "grade": "B"
+  },
+  {
+    "id": 5,
+    "rollCode": "S105",
+    "fullName": "Ananya Das",
+    "email": "ananya.das@hcluniv.edu",
+    "department": "CSE",
+    "marks": 91,
+    "gpa": 9.1,
+    "grade": "A+"
+  }
+]
+
+--- 3. POST Create New Student (201 Created) ---
+Request : POST /api/v1/students
+Payload :
+{
+  "rollCode": "S110",
+  "fullName": "Priya Kulkarni",
+  "email": "priya.kulkarni@hcluniv.edu",
+  "department": "IT",
+  "marks": 84,
+  "gpa": 8.4
+}
+Status  : 201
+Location: http://127.0.0.1:18080/api/v1/students/6
+Response:
+{
+  "id": 6,
+  "rollCode": "S110",
+  "fullName": "Priya Kulkarni",
+  "email": "priya.kulkarni@hcluniv.edu",
+  "department": "IT",
+  "marks": 84,
+  "gpa": 8.4,
+  "grade": "A"
+}
+
+--- 4. GET Created Student by ID ---
+Request : GET /api/v1/students/6
+Status  : 200
+Response:
+{
+  "id": 6,
+  "rollCode": "S110",
+  "fullName": "Priya Kulkarni",
+  "email": "priya.kulkarni@hcluniv.edu",
+  "department": "IT",
+  "marks": 84,
+  "gpa": 8.4,
+  "grade": "A"
+}
+
+--- 5. PUT Full Update Student ---
+Request : PUT /api/v1/students/6
+Payload :
+{
+  "rollCode": "S110",
+  "fullName": "Priya K. Deshmukh",
+  "email": "priya.d@hcluniv.edu",
+  "department": "CSE",
+  "marks": 78,
+  "gpa": 7.8
+}
+Status  : 200
+Response:
+{
+  "id": 6,
+  "rollCode": "S110",
+  "fullName": "Priya K. Deshmukh",
+  "email": "priya.d@hcluniv.edu",
+  "department": "CSE",
+  "marks": 78,
+  "gpa": 7.8,
+  "grade": "B"
+}
+
+--- 6. PATCH Partial Update Student (marks & gpa) ---
+Request : PATCH /api/v1/students/6
+Payload :
+{
+  "marks": 93,
+  "gpa": 9.3
+}
+Status  : 200
+Response:
+{
+  "id": 6,
+  "rollCode": "S110",
+  "fullName": "Priya K. Deshmukh",
+  "email": "priya.d@hcluniv.edu",
+  "department": "CSE",
+  "marks": 93,
+  "gpa": 9.3,
+  "grade": "A+"
+}
+
+--- 7. POST Validation Error (@Valid + @ControllerAdvice 400) ---
+Request : POST /api/v1/students
+Payload :
+{
+  "rollCode": "BAD",
+  "fullName": "",
+  "email": "invalid-email",
+  "department": "IT",
+  "marks": 150,
+  "gpa": 12.0
+}
+Status  : 400
+Response:
+{
+  "timestamp": "2026-12-17T04:00:04.123269100Z",
+  "status": 400,
+  "error": "Bad Request",
+  "message": "Validation failed for one or more fields",
+  "path": "/api/v1/students",
+  "fieldErrors": {
+    "email": "Email must be a valid email address",
+    "gpa": "GPA must not exceed 10.00",
+    "rollCode": "Roll code must start with 'S' followed by 3 to 6 digits (e.g., S110)",
+    "fullName": "Full name must be between 2 and 100 characters",
+    "marks": "Marks must not exceed 100"
+  }
+}
+
+--- 8. POST Duplicate Roll Code (@ControllerAdvice 409) ---
+Request : POST /api/v1/students
+Payload :
+{
+  "rollCode": "S101",
+  "fullName": "Duplicate Check",
+  "email": "dup.check@hcluniv.edu",
+  "department": "CSE",
+  "marks": 70,
+  "gpa": 7.0
+}
+Status  : 409
+Response:
+{
+  "timestamp": "2026-12-17T04:00:04.176896600Z",
+  "status": 409,
+  "error": "Conflict",
+  "message": "Student already exists with rollCode: S101",
+  "path": "/api/v1/students",
+  "fieldErrors": {}
+}
+
+--- 9. DELETE Student (204 No Content) ---
+Request : DELETE /api/v1/students/6
+Status  : 204
+Response:
+<empty>
+
+--- 10. GET Deleted Student (@ControllerAdvice 404 Not Found) ---
+Request : GET /api/v1/students/6
+Status  : 404
+Response:
+{
+  "timestamp": "2026-12-17T04:00:04.262359900Z",
+  "status": 404,
+  "error": "Not Found",
+  "message": "Student not found with id: 6",
+  "path": "/api/v1/students/6",
+  "fieldErrors": {}
+}
+
+--- 11. OpenAPI & Swagger UI Verification ---
+GET /v3/api-docs        -> Status 200 (saved to openapi.json)
+GET /swagger-ui/index.html -> Status 200

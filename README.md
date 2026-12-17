@@ -1,6 +1,6 @@
-# HCL Assignments — Modern Java (8–21), Git, Maven & SQL
+# HCL Assignments — Modern Java (8–21), Git, Maven, SQL & Spring Boot
 
-Java 21, Git, Maven, and SQL assignments demonstrating functional interfaces, Stream pipelines, `Optional`, Text Blocks, records, guarded `switch` expressions, Git collaboration workflows, Maven builds/debugging, and relational SQL schema design and transactions.
+Java 21, Git, Maven, SQL, and Spring Boot assignments demonstrating functional interfaces, Stream pipelines, `Optional`, Text Blocks, records, guarded `switch` expressions, Git collaboration workflows, Maven builds/debugging, relational SQL design, and layered Spring Boot REST APIs.
 
 ## Project Structure
 
@@ -39,11 +39,23 @@ Java 21, Git, Maven, and SQL assignments demonstrating functional interfaces, St
     │       │   └── Student.java
     │       └── test/java/com/hcl/assignment4
     │           └── GradeCalculatorTest.java
-    └── assignment5
-        ├── QUERY_OUTPUTS.txt
+    ├── assignment5
+    │   ├── QUERY_OUTPUTS.txt
+    │   ├── README.md
+    │   ├── SCHEMA_AND_EXPLANATION.md
+    │   └── student_database.sql
+    └── assignment6
+        ├── ARCHITECTURE.md
+        ├── ENDPOINT_TEST_EVIDENCE.txt
+        ├── openapi.json
+        ├── pom.xml
         ├── README.md
-        ├── SCHEMA_AND_EXPLANATION.md
-        └── student_database.sql
+        └── src
+            ├── main
+            │   ├── java/com/hcl/assignment6/
+            │   └── resources/application.yml
+            └── test
+                └── java/com/hcl/assignment6/StudentControllerIntegrationTest.java
 ```
 
 ## Assignments Overview
@@ -75,11 +87,17 @@ Java 21, Git, Maven, and SQL assignments demonstrating functional interfaces, St
 - Seeded 12 students, 6 courses, and 16 enrollments, then wrote and verified `WHERE`/`IN`/`BETWEEN`/`LIKE`, `INNER JOIN`/`LEFT JOIN`, and `GROUP BY`/`HAVING`/`COUNT`/`AVG` queries.
 - Demonstrated atomic `COMMIT` and `ROLLBACK` transactions and documented ER diagrams, normalization, and ACID behavior in [SCHEMA_AND_EXPLANATION.md](assignments/assignment5/SCHEMA_AND_EXPLANATION.md) and [QUERY_OUTPUTS.txt](assignments/assignment5/QUERY_OUTPUTS.txt).
 
+### Assignment 6 — Spring Core, Spring Boot, and REST (`assignments/assignment6`)
+- Developed a Spring Boot 3.3.5 REST service (`student-rest-service`) separating controller, service, repository, entity, and DTO responsibilities with H2/JPA persistence.
+- Implemented `GET`, `POST`, `PUT`, `PATCH`, and `DELETE` endpoints under `/api/v1/students`, Bean Validation (`@Valid`), centralized `@RestControllerAdvice` error handling, and OpenAPI 3 / Swagger UI documentation.
+- Verified with `mvn clean package` (`5/5` Spring Boot integration tests passing) and live endpoint probes recorded in [ENDPOINT_TEST_EVIDENCE.txt](assignments/assignment6/ENDPOINT_TEST_EVIDENCE.txt), [openapi.json](assignments/assignment6/openapi.json), and [ARCHITECTURE.md](assignments/assignment6/ARCHITECTURE.md).
+
 ### Submission Explanation
 - See [assignments/EXPLANATION.md](assignments/EXPLANATION.md) for the one-page explanation of all functional interfaces and stream operations used (Assignments 1 & 2).
 - See [assignments/assignment3/README.md](assignments/assignment3/README.md) and [assignments/assignment3/CONFLICT_RESOLUTION.md](assignments/assignment3/CONFLICT_RESOLUTION.md) for Assignment 3 Git workflow details.
 - See [assignments/assignment4/README.md](assignments/assignment4/README.md) and [assignments/assignment4/DEBUGGING_REPORT.md](assignments/assignment4/DEBUGGING_REPORT.md) for Assignment 4 Maven and debugging details.
 - See [assignments/assignment5/README.md](assignments/assignment5/README.md) and [assignments/assignment5/SCHEMA_AND_EXPLANATION.md](assignments/assignment5/SCHEMA_AND_EXPLANATION.md) for Assignment 5 ER diagrams, normalization, and transaction details.
+- See [assignments/assignment6/README.md](assignments/assignment6/README.md) and [assignments/assignment6/ARCHITECTURE.md](assignments/assignment6/ARCHITECTURE.md) for Assignment 6 Spring Boot REST architecture and OpenAPI details.
 
 ## How to Compile and Run
 
@@ -104,6 +122,10 @@ java -cp "assignments\assignment4\target\student-grade-analyzer-1.0.0.jar;$env:U
 
 # Run Assignment 5 SQL script in MySQL 8.0
 mysql -u root -p < assignments/assignment5/student_database.sql
+
+# Build, test, and run Assignment 6 (Spring Boot REST)
+mvn -f assignments/assignment6/pom.xml clean package
+java -jar assignments/assignment6/target/student-rest-service-1.0.0.jar
 ```
 
 ## Sample Output
@@ -138,3 +160,17 @@ See [assignments/assignment4/DEBUGGING_REPORT.md](assignments/assignment4/DEBUGG
 ```
 
 See [assignments/assignment5/QUERY_OUTPUTS.txt](assignments/assignment5/QUERY_OUTPUTS.txt) and [assignments/assignment5/SCHEMA_AND_EXPLANATION.md](assignments/assignment5/SCHEMA_AND_EXPLANATION.md) for all query outputs, ER diagrams, normalization, and transaction details.
+
+### Assignment 6
+
+```text
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+POST   /api/v1/students      -> 201 Created (Location: /api/v1/students/6)
+PATCH  /api/v1/students/6    -> 200 OK (marks: 93, gpa: 9.3, grade: A+)
+POST   /api/v1/students (bad)-> 400 Bad Request (@Valid fieldErrors via @ControllerAdvice)
+GET    /v3/api-docs          -> 200 OK (OpenAPI 3.0.1 spec)
+```
+
+See [assignments/assignment6/ENDPOINT_TEST_EVIDENCE.txt](assignments/assignment6/ENDPOINT_TEST_EVIDENCE.txt), [assignments/assignment6/openapi.json](assignments/assignment6/openapi.json), and [assignments/assignment6/ARCHITECTURE.md](assignments/assignment6/ARCHITECTURE.md) for full HTTP responses, OpenAPI spec, and architecture notes.

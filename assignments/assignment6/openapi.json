@@ -1,0 +1,538 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Student Management REST API",
+    "description": "Assignment 6 \u2014 Spring Core, Spring Boot, JPA, Bean Validation, @ControllerAdvice, and OpenAPI REST API for managing student records.",
+    "contact": {
+      "name": "SMANMATHAN",
+      "email": "manmadhansiva2005@gmail.com"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Local Development Server"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Students",
+      "description": "CRUD and partial-update endpoints for managing student records"
+    }
+  ],
+  "paths": {
+    "/api/v1/students/{id}": {
+      "get": {
+        "tags": [
+          "Students"
+        ],
+        "summary": "Get student by ID",
+        "description": "Retrieves a single student record by its database ID.",
+        "operationId": "getStudentById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Student database ID",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Student not found",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Student found",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Students"
+        ],
+        "summary": "Replace an existing student",
+        "description": "Fully updates all fields of an existing student record.",
+        "operationId": "updateStudent",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Student updated",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Student not found",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate rollCode or email",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Students"
+        ],
+        "summary": "Delete a student",
+        "description": "Deletes a student record by ID.",
+        "operationId": "deleteStudent",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Student not found",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Student deleted"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Students"
+        ],
+        "summary": "Partially update a student",
+        "description": "Updates only the non-null fields provided in the request body.",
+        "operationId": "patchStudent",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentPatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Student not found",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate rollCode or email",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Student patched",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/students": {
+      "get": {
+        "tags": [
+          "Students"
+        ],
+        "summary": "List all students",
+        "description": "Returns all students, optionally filtered by department.",
+        "operationId": "getAllStudents",
+        "parameters": [
+          {
+            "name": "department",
+            "in": "query",
+            "description": "Optional department filter (e.g., CSE, IT, ECE)",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "CSE"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Students retrieved successfully",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StudentResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Students"
+        ],
+        "summary": "Create a new student",
+        "description": "Validates and persists a new student record.",
+        "operationId": "createStudent",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "409": {
+            "description": "Duplicate rollCode or email",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Student created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "StudentRequest": {
+        "required": [
+          "department",
+          "email",
+          "fullName",
+          "gpa",
+          "marks",
+          "rollCode"
+        ],
+        "type": "object",
+        "properties": {
+          "rollCode": {
+            "pattern": "^S\\d{3,6}$",
+            "type": "string",
+            "description": "Unique student roll code",
+            "example": "S110"
+          },
+          "fullName": {
+            "maxLength": 100,
+            "minLength": 2,
+            "type": "string",
+            "description": "Student full name",
+            "example": "Priya Kulkarni"
+          },
+          "email": {
+            "maxLength": 120,
+            "minLength": 0,
+            "type": "string",
+            "description": "Unique university email address",
+            "example": "priya.kulkarni@hcluniv.edu"
+          },
+          "department": {
+            "maxLength": 50,
+            "minLength": 2,
+            "type": "string",
+            "description": "Academic department",
+            "example": "IT"
+          },
+          "marks": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer",
+            "description": "Score between 0 and 100",
+            "format": "int32",
+            "example": 84
+          },
+          "gpa": {
+            "maximum": 10.0,
+            "exclusiveMaximum": false,
+            "minimum": 0.0,
+            "exclusiveMinimum": false,
+            "type": "number",
+            "description": "Grade Point Average between 0.00 and 10.00",
+            "example": 8.4
+          }
+        },
+        "description": "Payload to create or fully update a student record"
+      },
+      "StudentResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Database primary key",
+            "format": "int64",
+            "example": 1
+          },
+          "rollCode": {
+            "type": "string",
+            "description": "Unique student roll code",
+            "example": "S101"
+          },
+          "fullName": {
+            "type": "string",
+            "description": "Student full name",
+            "example": "Aarav Sharma"
+          },
+          "email": {
+            "type": "string",
+            "description": "University email address",
+            "example": "aarav.sharma@hcluniv.edu"
+          },
+          "department": {
+            "type": "string",
+            "description": "Academic department",
+            "example": "CSE"
+          },
+          "marks": {
+            "type": "integer",
+            "description": "Marks scored (0-100)",
+            "format": "int32",
+            "example": 88
+          },
+          "gpa": {
+            "type": "number",
+            "description": "Grade Point Average (0.00-10.00)",
+            "example": 8.8
+          },
+          "grade": {
+            "type": "string",
+            "description": "Derived letter grade",
+            "example": "A"
+          }
+        },
+        "description": "Student record representation returned by the API"
+      },
+      "ApiErrorResponse": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "description": "UTC timestamp when the error occurred",
+            "format": "date-time",
+            "example": "2026-12-17T03:45:00Z"
+          },
+          "status": {
+            "type": "integer",
+            "description": "HTTP status code",
+            "format": "int32",
+            "example": 400
+          },
+          "error": {
+            "type": "string",
+            "description": "HTTP reason phrase",
+            "example": "Bad Request"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable error summary",
+            "example": "Validation failed for one or more fields"
+          },
+          "path": {
+            "type": "string",
+            "description": "Request URI path",
+            "example": "/api/v1/students"
+          },
+          "fieldErrors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "description": "Field-level validation errors (empty if not applicable)"
+            },
+            "description": "Field-level validation errors (empty if not applicable)"
+          }
+        },
+        "description": "Standardized API error response"
+      },
+      "StudentPatchRequest": {
+        "type": "object",
+        "properties": {
+          "rollCode": {
+            "pattern": "^S\\d{3,6}$",
+            "type": "string",
+            "description": "Updated roll code (optional)",
+            "example": "S110"
+          },
+          "fullName": {
+            "maxLength": 100,
+            "minLength": 2,
+            "pattern": ".*\\S.*",
+            "type": "string",
+            "description": "Updated student name (optional)",
+            "example": "Priya K. Deshmukh"
+          },
+          "email": {
+            "maxLength": 120,
+            "minLength": 0,
+            "pattern": ".*\\S.*",
+            "type": "string",
+            "description": "Updated email (optional)",
+            "example": "priya.d@hcluniv.edu"
+          },
+          "department": {
+            "maxLength": 50,
+            "minLength": 2,
+            "pattern": ".*\\S.*",
+            "type": "string",
+            "description": "Updated department (optional)",
+            "example": "CSE"
+          },
+          "marks": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer",
+            "description": "Updated marks between 0 and 100 (optional)",
+            "format": "int32",
+            "example": 91
+          },
+          "gpa": {
+            "maximum": 10.0,
+            "exclusiveMaximum": false,
+            "minimum": 0.0,
+            "exclusiveMinimum": false,
+            "type": "number",
+            "description": "Updated GPA between 0.00 and 10.00 (optional)",
+            "example": 9.1
+          }
+        },
+        "description": "Payload for partial student updates (only non-null fields are updated)"
+      }
+    }
+  }
+}
